@@ -1,0 +1,36 @@
+#include <iostream>
+
+using namespace std;
+
+int sumPassengers(const int a[], int n);       // Прототип для Задания 3
+void removeOne(int a[][3], int rows);          // Прототип для Задания 4
+
+int main() {
+setlocale(LC_ALL, "Russian");
+
+// ========================================== ЗАДАНИЕ 1.
+
+cout << "=== ЗАДАНИЕ 1 ===" << endl;
+const int SIZE1 = 5; // Размер массива (5 остановок)
+int stops[SIZE1];    // Массив для хранения пассажиров
+
+cout << "Введите число пассажиров на 5 остановках (от 0 до 100):" << endl;
+for (int i = 0; i < SIZE1; i++) {
+    cout << "Остановка " << i + 1 << ": ";
+    cin >> stops[i];
+     
+    while (stops[i] < 0 || stops[i] > 100) {
+        cout << "Ошибка! Введите число от 0 до 100: ";
+        cin >> stops[i];
+    }
+}
+
+int countMoreThan10 = 0; // Счетчик остановок, где > 10 пассажиров
+
+for (int i = 0; i < SIZE1; i++) {
+    if (stops[i] > 10) {
+        countMoreThan10++;
+    }
+}
+cout << "Число остановок с более чем 10 пассажирами: " << countMoreThan10 << endl << endl;
+
